@@ -1,0 +1,25 @@
+app/src/main/java/dev/al/applock/MainActivity.kt
+  s_0e77bda804fc55::t_bd37694b0d22b6 117-118
+  s_0e77bda804fc55::t_811e76540ae293 150-167
+  s_0e77bda804fc55::t_f7fbfc8af57c00 27,29,32,37
+app/src/main/java/dev/al/applock/Apps.kt
+  s_0e77bda804fc55::t_77b6e1e1bd9506 18-24
+app/src/test/java/dev/al/applock/FilterAppsTest.kt
+  s_0e77bda804fc55::t_78c7a5911b8306 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "4dc96b2501fdb91df15793c6dd2d037738e9b9d9",
+  "prompts": {},
+  "sessions": {
+    "s_0e77bda804fc55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4933c7a-be67-4683-b81b-10f4866dade2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
