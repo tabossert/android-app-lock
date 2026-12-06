@@ -15,6 +15,13 @@ import androidx.compose.ui.platform.LocalContext
 
 data class App(val pkg: String, val label: String)
 
+/** Case-insensitive match on label or package name. */
+fun filterApps(apps: List<App>, query: String): List<App> {
+    val q = query.trim()
+    if (q.isEmpty()) return apps
+    return apps.filter { it.label.contains(q, ignoreCase = true) || it.pkg.contains(q, ignoreCase = true) }
+}
+
 fun Context.labelOf(pkg: String): String = runCatching {
     packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
 }.getOrDefault(pkg)

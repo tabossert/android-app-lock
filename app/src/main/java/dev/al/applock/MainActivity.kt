@@ -24,13 +24,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -110,6 +114,8 @@ class MainActivity : ComponentActivity() {
     private fun Picker() {
         val context = LocalContext.current
         val apps = remember { context.lockableApps() }
+        var query by rememberSaveable { mutableStateOf("") }
+        val shown = remember(apps, query) { filterApps(apps, query) }
         LazyColumn(Modifier.fillMaxSize()) {
             if (!serviceOn) item {
                 Card(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -141,7 +147,24 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
-            items(apps, key = { it.pkg }) { app ->
+            stickyHeader {
+                Surface(Modifier.fillMaxWidth()) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        placeholder = { Text("Search apps") },
+                        singleLine = true,
+                        trailingIcon = {
+                            if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("Clear") }
+                        },
+                    )
+                }
+            }
+            if (shown.isEmpty()) item {
+                Text("No apps match \"$query\"", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            items(shown, key = { it.pkg }) { app ->
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
