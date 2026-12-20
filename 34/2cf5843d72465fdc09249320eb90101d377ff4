@@ -1,0 +1,23 @@
+app/src/test/java/dev/al/applock/LockPolicyTest.kt
+  s_0e77bda804fc55::t_bdfbd69f8def5d 60,65-94
+app/src/main/java/dev/al/applock/LockPolicy.kt
+  s_0e77bda804fc55::t_cdd58933b5d007 21,24,30
+  s_0e77bda804fc55::t_922ed7c88bdc24 45
+  s_0e77bda804fc55::t_f8ee87d0dad48a 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "342cf5843d72465fdc09249320eb90101d377ff4",
+  "prompts": {},
+  "sessions": {
+    "s_0e77bda804fc55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4933c7a-be67-4683-b81b-10f4866dade2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
