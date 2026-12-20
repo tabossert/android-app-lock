@@ -1,0 +1,19 @@
+app/build.gradle.kts
+  s_0e77bda804fc55::t_b0b6e6c0872d83 16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b31ee2f9d40b793b69ecf46179d5a7a585449f6f",
+  "prompts": {},
+  "sessions": {
+    "s_0e77bda804fc55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4933c7a-be67-4683-b81b-10f4866dade2",
+        "model": "unknown"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
