@@ -6,7 +6,8 @@ package dev.al.applock
  */
 class LockPolicy(private val selfPackage: String) {
     private var foreground: String? = null
-    private var unlocked: String? = null
+    // Every locked app unlocked since the user last left to an unlocked app or the screen went off.
+    private val unlocked = mutableSetOf<String>()
     private var pending: String? = null
     private var lockShown = false
 
@@ -17,16 +18,16 @@ class LockPolicy(private val selfPackage: String) {
             if (pending != null) lockShown = true
             return null
         }
-        if (pkg == unlocked) return null
+        if (pkg in unlocked) return null
         // Before the lock screen appears the target is still in front; after, coming back to it means a switch past the lock.
         if (pkg == pending && !lockShown) return null
-        unlocked = null
+        if (pkg !in locked) unlocked.clear()
         pending = null
         return lockIfNeeded(pkg, locked)
     }
 
     fun onUnlocked(pkg: String) {
-        unlocked = pkg
+        unlocked += pkg
         pending = null
         lockShown = false
     }
@@ -41,7 +42,7 @@ class LockPolicy(private val selfPackage: String) {
     }
 
     fun onScreenOff(locked: Set<String>): String? {
-        unlocked = null
+        unlocked.clear()
         if (pending != null) return null
         return foreground?.let { lockIfNeeded(it, locked) }
     }

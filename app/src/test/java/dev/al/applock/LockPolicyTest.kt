@@ -57,11 +57,41 @@ class LockPolicyTest {
     }
 
     @Test
-    fun switchingBetweenLockedAppsRelocks() {
+    fun linkFromOneLockedAppToAnotherDoesNotLoop() {
         val p = policy()
         p.onForeground(bank, locked)
         p.onUnlocked(bank)
         assertEquals(chat, p.onForeground(chat, locked))
+        p.onForeground(self, locked)
+        p.onUnlocked(chat)
+        // Both windows flicker while the lock screen closes.
+        assertNull(p.onForeground(bank, locked))
+        assertNull(p.onForeground(chat, locked))
+        assertNull(p.onForeground(bank, locked))
+    }
+
+    @Test
+    fun leavingToOtherAppRelocksAllUnlocked() {
+        val p = policy()
+        p.onForeground(bank, locked)
+        p.onUnlocked(bank)
+        p.onForeground(chat, locked)
+        p.onUnlocked(chat)
+        p.onForeground(launcher, locked)
+        assertEquals(bank, p.onForeground(bank, locked))
+        p.onUnlocked(bank)
+        p.onForeground(launcher, locked)
+        assertEquals(chat, p.onForeground(chat, locked))
+    }
+
+    @Test
+    fun screenOffRelocksAllUnlocked() {
+        val p = policy()
+        p.onForeground(bank, locked)
+        p.onUnlocked(bank)
+        p.onForeground(chat, locked)
+        p.onUnlocked(chat)
+        assertEquals(chat, p.onScreenOff(locked))
         p.onUnlocked(chat)
         assertEquals(bank, p.onForeground(bank, locked))
     }
