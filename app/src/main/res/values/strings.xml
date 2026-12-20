@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App Lock</string>
+    <string name="unlock_title">Unlock %1$s</string>
+    <string name="service_description">Detects when a locked app opens and asks for your fingerprint before showing it.</string>
+</resources>
